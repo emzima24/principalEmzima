@@ -23,5 +23,5 @@ Feature: Return to Login Page After Logout
 | Sauce Labs Bike Light             | Carlos     | Alonso    | C1428SAV |
 | Sauce Labs Bolt T-Shirt           | Carlos     | Alonso    | C1427SAV |
 | Sauce Labs Fleece Jacket          | Carlos     | Alonso    | C1426SAV |
-| Sauce Labs Oneise                 | Carlos     | Alonso    | C1425SAV |
+| Sauce Labs Onesie                 | Carlos     | Alonso    | C1425SAV |
 | Test.allTheThings() T-Shirt (Red) | Carlos     | Alonso    | C1424SAV |
