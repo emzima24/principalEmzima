@@ -1,0 +1,8 @@
+
+# Flutter/Dart
+flutter/.dart_tool/
+flutter/.flutter-plugins-dependencies
+flutter/.pub/
+flutter/.pub-cache/
+flutter/build/
+flutter/.packages
