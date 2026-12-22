@@ -1,0 +1,4 @@
+"Epic","Feature","Story","FAILED","BROKEN","PASSED","SKIPPED","UNKNOWN"
+"","Closing time validation on the Schedules screen","Validate opening and closing time combinations","0","0","6","0","0"
+"","Closing time validation on the Schedules screen","Verify schedule fields reset to initial values","0","0","1","0","0"
+"","Closing time validation on the Schedules screen","Verify schedule persists after page reload","0","0","1","0","0"

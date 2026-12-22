@@ -1,0 +1,50 @@
+GUÍA DE ARRANQUE EN LINUX — VEKLAND (HORARIOS)
+
+0. Instalar estructura de carpetas y crear archivos vacíos y de configuración:
+   IMPORTANTE: Debe estar instalado Python 3.10 o superior (y, si usarás reportes de Allure
+   desde la consola, tener Allure CLI y Node 20 / nvm configurados).
+   Ejecuta en una terminal en el directorio donde crearás el proyecto:
+
+   ./creacion_proyecto_vekland.sh
+
+   (Si necesitas dar permisos de ejecución previamente: chmod +x creacion_proyecto_vekland.sh)
+
+1. Levantar la pantalla local de Vekland:
+   Abre una terminal en la carpeta donde descomprimiste el ZIP original de Vekland
+   y ejecuta:
+
+   python3 -m http.server 8000 --bind 127.0.0.1
+
+   (Si el puerto 8000 está ocupado, cambia el número en el comando y en BASE_URL).
+   Abre http://127.0.0.1:8000/horarios.html en el navegador para verificar que carga.
+
+2. Preparar el entorno virtual e instalar dependencias del proyecto:
+   Abre otra terminal en la raíz de tu proyecto (vekland_horarios_playwright) y ejecuta:
+
+   python3 -m venv .venv
+   source .venv/bin/activate
+   pip install --upgrade pip
+   pip install -r requirements.txt
+   playwright install chromium
+
+   (Nota: si el navegador pide librerías del sistema en Linux, puedes usar
+   `playwright install --with-deps chromium` o instalar las dependencias faltantes).
+
+3. Ejecución de pruebas y reportes:
+   a) Paso a paso (desde una terminal en la raíz del proyecto):
+      i) Activar el entorno virtual:
+      source .venv/bin/activate
+      ii) Ejecutar las pruebas y generar el reporte HTML autocontenido:
+      pytest features/steps/test.py --html=reporte.html --self-contained-html
+      iii) Levantar y abrir el reporte de Allure versión 2:
+      allure serve ./reports/allure-results
+      iv) Generar y abrir el reporte de Allure versión 3 (requiere Node 20 activo, por ejemplo vía nvm use 20):
+      npx allure generate reports/allure-results --clean && npx allure open reports/allure-report-v3
+      v) Generar el reporte de Allure versión 3 autocontenido (se guarda en reports/allure-report-v3-all según allurerc.single.json):
+      npx allure generate reports/allure-results --clean --config allurerc.single.json
+
+   b) En un solo paso (desde una terminal en la raíz del proyecto, omitiendo los pasos 1 y 3a):
+      i) Levantar automáticamente el servidor web en el puerto 8000, activar .venv, ejecutar las pruebas y cerrar el servidor al terminar:
+      ./ejecutar_servidor_y_pruebas.sh
+      ii) Generar y abrir simultáneamente en Google Chrome el reporte HTML y los reportes de Allure 2 y Allure 3:
+      ./abrir_allurereport_y_htmlreport_chrome.sh

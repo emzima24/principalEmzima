@@ -13,7 +13,7 @@ class AiAgentPanel extends StatefulWidget {
 class _AiAgentPanelState extends State<AiAgentPanel> {
   final _controller = TextEditingController();
   final _messages = <String>[
-    'Hi! I am the OnEstate AI agent. How can I help you today?',
+    'Hi! I am your OnEstate advisor. How can I help you today?',
   ];
 
   @override
@@ -22,13 +22,20 @@ class _AiAgentPanelState extends State<AiAgentPanel> {
     final msg = widget.initialMessage;
     if (msg != null && msg.isNotEmpty) {
       _messages.add(msg);
-      if (msg.toLowerCase().contains('onestate')) {
-        _messages.add(
-          'OnEstate is a boutique real estate agency focused on helping you buy, sell, and lease homes with clarity and care. We combine local market knowledge with a human, transparent approach. How can we help you today?',
-        );
-      } else {
+      _messages.add('Great! Let me check availability for you.');
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant AiAgentPanel oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.initialMessage != oldWidget.initialMessage &&
+        widget.initialMessage != null &&
+        widget.initialMessage!.isNotEmpty) {
+      setState(() {
+        _messages.add(widget.initialMessage!);
         _messages.add('Great! Let me check availability for you.');
-      }
+      });
     }
   }
 
@@ -74,7 +81,7 @@ class _AiAgentPanelState extends State<AiAgentPanel> {
                   SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      'OnEstate AI',
+                      'OnEstate Advisor',
                       style: TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.w700,

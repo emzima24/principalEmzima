@@ -75,8 +75,8 @@ class CatalogSection extends StatelessWidget {
                     crossAxisCount: columns,
                     crossAxisSpacing: width <= 600 ? 12 : 20,
                     mainAxisSpacing: width <= 600 ? 12 : 20,
-                    // mainAxisExtent: 360, // altura fija de la tarjeta
-                    childAspectRatio: 0.80,
+                    mainAxisExtent: 360, // altura fija de la tarjeta
+                    // childAspectRatio: 0.52,
                   ),
                   itemBuilder: (_, i) => PropertyCard(
                     property: properties[i],

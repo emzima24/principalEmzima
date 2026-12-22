@@ -1,0 +1,10 @@
+{
+  "guardado_inicial": {
+    "apertura": "10:00",
+    "cierre": "18:00"
+  },
+  "intento_invalido": {
+    "apertura": "10:00",
+    "cierre": "09:00"
+  }
+}

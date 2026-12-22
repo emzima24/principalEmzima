@@ -23,10 +23,9 @@ class _HomeScreenState extends State<HomeScreen> {
   final _catalogKey = GlobalKey();
   final _deliveryKey = GlobalKey();
   final _faqKey = GlobalKey();
-
-  bool _isAgentOpen = false;
-  // bool _agentAutoOpened = false;
-  String? _agentContext;
+  final _isAgentOpen = ValueNotifier<bool>(false);
+  final _agentContext = ValueNotifier<String?>(null);
+  OverlayEntry? _agentOverlay;
 
   @override
   void initState() {
@@ -57,16 +56,20 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _openAgentWithContext(String context) {
-    setState(() {
-      _agentContext = context;
-      _isAgentOpen = true;
-    });
+    _agentContext.value = context;
+    _isAgentOpen.value = true;
+    _showAgentPanel();
   }
 
   void _openAboutAgent() {
-    setState(() {
-      _agentContext = 'Hi! I want to know more about OnEstate.';
-      _isAgentOpen = true;
+    final offset = _scrollController.offset;
+    _agentContext.value = 'Hi! I want to know more about OnEstate.';
+    _isAgentOpen.value = true;
+    _showAgentPanel();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_scrollController.hasClients && _scrollController.offset != offset) {
+        _scrollController.jumpTo(offset);
+      }
     });
   }
 
@@ -74,86 +77,100 @@ class _HomeScreenState extends State<HomeScreen> {
   void dispose() {
     // _scrollController.removeListener(_onScroll);
     _scrollController.dispose();
+    _isAgentOpen.dispose();
+    _agentContext.dispose();
+    _agentOverlay?.remove();
     super.dispose();
+  }
+
+  void _showAgentPanel() {
+    _agentOverlay?.remove();
+    _agentOverlay = OverlayEntry(
+      builder: (context) => Positioned(
+        right: 24,
+        bottom: 96,
+        child: ValueListenableBuilder<String?>(
+          valueListenable: _agentContext,
+          builder: (_, ctx, _) => AiAgentPanel(initialMessage: ctx),
+        ),
+      ),
+    );
+    Overlay.of(context).insert(_agentOverlay!);
+  }
+
+  void _hideAgentPanel() {
+    _agentOverlay?.remove();
+    _agentOverlay = null;
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Stack(
+        fit: StackFit.expand,
         children: [
-          SingleChildScrollView(
-            controller: _scrollController,
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 1280),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 40),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      NavBar(
-                        onDeliveryTap: () => _scrollTo(_deliveryKey),
-                        onCatalogTap: () => _scrollTo(_catalogKey),
-                        onFaqTap: () => _scrollTo(_faqKey),
-                        onAboutTap: _openAboutAgent,
-                      ),
-                      const HeroSection(),
-                      const BenefitsBar(),
-                      const SizedBox(height: 80),
-                      CatalogSection(
-                        key: _catalogKey,
-                        onAskAgent: (property) => _openAgentWithContext(
-                          'Hi, I am interested in ${property.displayTitle}.',
+          Positioned.fill(
+            child: SingleChildScrollView(
+              controller: _scrollController,
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 1280),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 40),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        NavBar(
+                          onDeliveryTap: () => _scrollTo(_deliveryKey),
+                          onCatalogTap: () => _scrollTo(_catalogKey),
+                          onFaqTap: () => _scrollTo(_faqKey),
+                          onAboutTap: _openAboutAgent,
                         ),
-                      ),
-                      const SizedBox(height: 80),
-                      const FeaturedSection(),
-                      ProcessSection(key: _deliveryKey),
-                      FaqSection(key: _faqKey),
-                      FooterSection(
-                        onCatalogTap: () => _scrollTo(_catalogKey),
-                        onFaqTap: () => _scrollTo(_faqKey),
-                        onAboutTap: _openAboutAgent,
-                      ),
-                    ],
+                        const HeroSection(),
+                        const BenefitsBar(),
+                        const SizedBox(height: 80),
+                        CatalogSection(
+                          key: _catalogKey,
+                          onAskAgent: (property) => _openAgentWithContext(
+                            'Hi, I am interested in ${property.displayTitle}.',
+                          ),
+                        ),
+                        const SizedBox(height: 80),
+                        FeaturedSection(
+                          onListingsTap: () => _scrollTo(_catalogKey),
+                        ),
+                        ProcessSection(key: _deliveryKey),
+                        FaqSection(key: _faqKey),
+                        FooterSection(
+                          onCatalogTap: () => _scrollTo(_catalogKey),
+                          onFaqTap: () => _scrollTo(_faqKey),
+                          onAboutTap: _openAboutAgent,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
             ),
           ),
-          if (_isAgentOpen)
-            Positioned(
-              right: 24,
-              bottom: 96,
-              child: AnimatedSwitcher(
-                duration: const Duration(milliseconds: 220),
-                transitionBuilder: (child, animation) {
-                  return FadeTransition(
-                    opacity: animation,
-                    child: ScaleTransition(
-                      scale: Tween<double>(
-                        begin: 0.95,
-                        end: 1,
-                      ).animate(animation),
-                      child: child,
-                    ),
-                  );
-                },
-                child: _isAgentOpen
-                    ? AiAgentPanel(
-                        key: ValueKey(_agentContext ?? 'agent'),
-                        initialMessage: _agentContext,
-                      )
-                    : const SizedBox.shrink(),
-              ),
-            ),
+          // 👇 Acá va el panel y el FAB con ValueListenableBuilder
+
           Positioned(
             right: 24,
             bottom: 24,
-            child: AiAgentFab(
-              isOpen: _isAgentOpen,
-              onToggle: () => setState(() => _isAgentOpen = !_isAgentOpen),
+            child: ValueListenableBuilder<bool>(
+              valueListenable: _isAgentOpen,
+              builder: (_, isOpen, _) => AiAgentFab(
+                isOpen: isOpen,
+                onToggle: () {
+                  _isAgentOpen.value = !_isAgentOpen.value;
+                  if (_isAgentOpen.value) {
+                    _showAgentPanel();
+                  } else {
+                    _hideAgentPanel();
+                  }
+                },
+              ),
             ),
           ),
         ],

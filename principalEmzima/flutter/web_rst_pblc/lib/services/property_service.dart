@@ -4,7 +4,10 @@ import 'dart:math';
 import '../models/property_model.dart';
 
 class PropertyService {
+  static List<Property>? _cache;
+
   static Future<List<Property>> getProperties() async {
+    if (_cache != null) return _cache!;
     // 1) Filtro: activas y disponibles
     final available = mockProperties
         .where((p) =>
@@ -42,6 +45,7 @@ class PropertyService {
     }
 
     // Si quedan menos de 4, se descartan (regla: mostrar de 4 en 4)
+    _cache = result;
     return result;
   }
 }

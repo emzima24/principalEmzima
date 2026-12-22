@@ -1,0 +1,12 @@
+{
+  "name": "Allure Report v3 - Horarios",
+  "output": "./reports/allure-report-v3",
+  "plugins": {
+    "awesome": {
+      "options": {
+        "reportLanguage": "es",
+        "singleFile": false
+      }
+    }
+  }
+}

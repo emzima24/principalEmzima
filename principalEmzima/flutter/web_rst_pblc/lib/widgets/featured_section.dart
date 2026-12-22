@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../theme/onestate_theme.dart';
 
 class FeaturedSection extends StatelessWidget {
-  const FeaturedSection({super.key});
+  final VoidCallback? onListingsTap;
+  const FeaturedSection({super.key, this.onListingsTap});
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +22,13 @@ class FeaturedSection extends StatelessWidget {
               errorBuilder: (_, _, _) => Container(
                 height: 320,
                 color: const Color(0xFFE5DDEB),
-                child: const Center(child: Icon(Icons.image, size: 64, color: OnestatEcolors.purple)),
+                child: const Center(
+                  child: Icon(
+                    Icons.image,
+                    size: 64,
+                    color: OnestatEcolors.purple,
+                  ),
+                ),
               ),
             ),
           );
@@ -39,24 +47,42 @@ class FeaturedSection extends StatelessWidget {
               const SizedBox(height: 23),
               const Text(
                 '2nd Secondary message',
-                style: TextStyle(fontSize: 17, color: OnestatEcolors.muted, height: 1.55),
+                style: TextStyle(
+                  fontSize: 17,
+                  color: OnestatEcolors.muted,
+                  height: 1.55,
+                ),
               ),
               const SizedBox(height: 20),
               Row(
                 children: const [
-                  Icon(Icons.check_circle_outline, size: 18, color: OnestatEcolors.purple),
+                  Icon(
+                    Icons.check_circle_outline,
+                    size: 18,
+                    color: OnestatEcolors.purple,
+                  ),
                   SizedBox(width: 7),
-                  Text('Guaranteed quality', style: TextStyle(fontSize: 13, color: OnestatEcolors.purple)),
+                  Text(
+                    'Guaranteed quality',
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: OnestatEcolors.purple,
+                    ),
+                  ),
                 ],
               ),
               const SizedBox(height: 22),
               const Text(
                 '',
-                style: TextStyle(fontSize: 29, fontWeight: FontWeight.w700, color: OnestatEcolors.ink),
+                style: TextStyle(
+                  fontSize: 29,
+                  fontWeight: FontWeight.w700,
+                  color: OnestatEcolors.ink,
+                ),
               ),
               const SizedBox(height: 22),
               ElevatedButton(
-                onPressed: () {},
+                onPressed: onListingsTap,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: OnestatEcolors.purple,
                   foregroundColor: Colors.white,
@@ -65,7 +91,10 @@ class FeaturedSection extends StatelessWidget {
                   shape: const StadiumBorder(),
                   elevation: 0,
                 ),
-                child: const Text('Listings', style: TextStyle(fontWeight: FontWeight.w700)),
+                child: const Text(
+                  'Listings',
+                  style: TextStyle(fontWeight: FontWeight.w700),
+                ),
               ),
             ],
           );
