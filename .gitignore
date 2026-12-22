@@ -108,3 +108,8 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Flutter build y venv
+principalEmzima/flutter/web_rst_pblc/build/
+*.venv/
+principalEmzima/pythonAutomatizacion/**/.venv/
